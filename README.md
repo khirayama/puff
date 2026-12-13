@@ -18,15 +18,15 @@
 
 ## ビルドとインストール
 
-必要なもの: Xcode、[XcodeGen](https://github.com/yonaskolb/XcodeGen)（`brew install xcodegen`）、Xcode にサインインした Apple Developer アカウント（Team `W4K4GKP248`）
+必要なもの: Xcode、[XcodeGen](https://github.com/yonaskolb/XcodeGen) と [just](https://github.com/casey/just)（`brew install xcodegen just`）、Xcode にサインインした Apple Developer アカウント（Team `W4K4GKP248`）
 
 ```sh
-make install   # ビルドして /Applications にコピーし、起動する
+just           # (キーチェーン解除 →) ビルド → /Applications にインストール → 起動
 ```
 
 初回は `-allowProvisioningUpdates` により、Bundle ID・iCloud コンテナ・プロビジョニングプロファイルが自動で作られる。
 
-**同期したい Mac それぞれで `make install` を実行する。** Development 署名なので、各 Mac がプロファイルに登録されている必要があり、その登録もビルド時に自動で行われる。全台が CloudKit の Development 環境を共有するので、そのままで同期できる。
+**同期したい Mac それぞれで `just` を実行する。** Development 署名なので、各 Mac がプロファイルに登録されている必要があり、その登録もビルド時に自動で行われる。全台が CloudKit の Development 環境を共有するので、そのままで同期できる。
 
 ## 使い方
 
