@@ -59,6 +59,7 @@ final class CloudStore {
     func prepare() async throws {
         if isPrepared { return }
         let status = try await container.accountStatus()
+        log.info("iCloud account status: \(status.rawValue, privacy: .public) (0 couldNotDetermine, 1 available, 2 restricted, 3 noAccount, 4 temporarilyUnavailable)")
         guard status == .available else { throw StoreError.noAccount(status) }
 
         _ = try await database.modifyRecordZones(saving: [CKRecordZone(zoneID: zoneID)], deleting: [])

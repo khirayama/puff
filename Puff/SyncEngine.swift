@@ -148,6 +148,7 @@ final class SyncEngine {
             do {
                 try await store.upload(payload, hash: hash, deviceID: deviceID, deviceName: deviceName)
                 lastSyncedHash = hash
+                log.info("sent: \(payload.preview, privacy: .private)")
                 lastSent = Event(preview: payload.preview, date: Date(), deviceName: nil)
                 status = autoSync ? .idle : .paused
             } catch {
@@ -194,6 +195,7 @@ final class SyncEngine {
             }
             lastChangeCount = payload.write(to: pasteboard)
             lastSyncedHash = fullMeta.hash
+            log.info("received from \(fullMeta.deviceName, privacy: .public)")
             lastReceived = Event(preview: fullMeta.preview, date: fullMeta.copiedAt, deviceName: fullMeta.deviceName)
             status = autoSync ? .idle : .paused
             onReceive?()
@@ -233,7 +235,7 @@ final class SyncEngine {
         } else {
             status = .error(error.localizedDescription)
         }
-        NSLog("Puff sync error: \(error)")
+        log.error("sync error: \(String(describing: error), privacy: .public)")
     }
 
     private func isTransient(_ error: Error) -> Bool {

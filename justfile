@@ -32,7 +32,7 @@ install: build
 
 # 実行中の Puff のログを流す
 log:
-    log stream --predicate 'process == "Puff"' --level debug
+    /usr/bin/log stream --predicate 'subsystem == "com.khirayama.puff"' --level info
 
 clean:
     rm -rf build Puff.xcodeproj

@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func application(_ application: NSApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
-        NSLog("Puff: push registration failed, falling back to polling: \(error)")
+        log.error("push registration failed, falling back to polling: \(String(describing: error), privacy: .public)")
     }
 
     // MARK: - アイコン
@@ -133,7 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 try SMAppService.mainApp.register()
             }
         } catch {
-            NSLog("Puff: launch at login failed: \(error)")
+            log.error("launch at login failed: \(String(describing: error), privacy: .public)")
         }
     }
 
