@@ -17,10 +17,10 @@ unlock:
 project:
     xcodegen generate
 
-# Release ビルド（Bundle ID / iCloud コンテナ / プロファイルは自動で用意される）
+# Release ビルド（Bundle ID / iCloud コンテナ / この Mac のデバイス登録 / プロファイルは自動で用意される）
 build: unlock project
     xcodebuild -project Puff.xcodeproj -scheme Puff -configuration Release \
-        -derivedDataPath build -allowProvisioningUpdates -quiet build
+        -derivedDataPath build -allowProvisioningUpdates -allowProvisioningDeviceRegistration -quiet build
 
 # /Applications にインストールして起動する
 install: build
