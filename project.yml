@@ -1,0 +1,48 @@
+name: Puff
+options:
+  bundleIdPrefix: com.khirayama
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: W4K4GKP248
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Puff:
+    type: application
+    platform: macOS
+    sources:
+      - path: Puff
+        excludes:
+          - Info.plist
+          - Puff.entitlements
+    info:
+      path: Puff/Info.plist
+      properties:
+        CFBundleDisplayName: Puff
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        PuffCloudContainer: $(PUFF_CLOUD_CONTAINER)
+    entitlements:
+      path: Puff/Puff.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.developer.icloud-container-identifiers:
+          - $(PUFF_CLOUD_CONTAINER)
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.aps-environment: development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khirayama.puff
+        PUFF_CLOUD_CONTAINER: iCloud.com.khirayama.puff
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
