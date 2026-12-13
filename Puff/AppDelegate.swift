@@ -71,6 +71,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
+        menu.addItem(.sectionHeader(title: "クリップボード"))
+        let clip = ClipboardPreview.read(from: .general)
+        let preview = NSMenuItem(title: clip.title, action: clip.canPaste ? #selector(paste) : nil, keyEquivalent: clip.canPaste ? "v" : "")
+        preview.target = self
+        preview.image = clip.thumbnail
+        preview.toolTip = clip.toolTip
+        preview.isEnabled = clip.canPaste
+        menu.addItem(preview)
+        if clip.canPaste, !Paster.isTrusted {
+            menu.addItem(item("ペーストするにはアクセシビリティを許可…", #selector(requestPasteAccess), key: ""))
+        }
+        menu.addItem(.separator())
+
         menu.addItem(disabled(statusText))
         if let sent = engine.lastSent {
             menu.addItem(disabled("↑ \(sent.preview)  ·  \(relative(sent.date))"))
@@ -124,6 +137,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func toggleAutoSync() { engine.autoSync.toggle() }
     @objc private func sendNow() { engine.sendNow() }
     @objc private func pullNow() { Task { await engine.pull() } }
+
+    @objc private func paste() {
+        // メニューが閉じて、元のアプリにキー入力が戻ってから送る。
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { Paster.paste() }
+    }
+
+    @objc private func requestPasteAccess() { Paster.requestAccess() }
 
     @objc private func toggleLaunchAtLogin() {
         do {
